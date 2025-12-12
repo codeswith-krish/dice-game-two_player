@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css?family=Indie+Flower|Lobster" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <h1 class="header">dice game</h1>
+    </header>
+
+    <div class="container">
+        <h1>Refresh me</h1>
+
+        <div class="dice">
+            <p>Player 1</p>
+            <img class="img1" src="./images/dice1.jpg">
+        </div>
+
+        <div class="dice">
+            <p>Player 2</p>
+            <img class="img2" src="./images/dice2.jpg">
+        </div>
+    </div>
+
+    <!-- java script below -->
+    <script>
+
+        var title = document.querySelector(".container h1");
+
+        var randomNumber1 = Math.floor(Math.random() * 6) + 1;
+
+        var randomNumber2 = Math.floor(Math.random() * 6) + 1;
+
+        var image1 = "./images/dice" + randomNumber1 + ".png";
+
+        var image2 = "./images/dice" + randomNumber2 + ".png";
+
+        if (randomNumber1 > randomNumber2) {
+            title.innerHTML = "Player 1 is winner";
+        }
+        else if (randomNumber2 > randomNumber1) {
+            title.innerHTML = "Player 2 is winner";
+        }
+        else {
+            title.innerHTML = "Draw";
+        }
+
+        document.querySelector(".img1").setAttribute('src', image1);
+        document.querySelector(".img2").setAttribute('src', image2);
+    </script>
+</body>
+
+</html>
